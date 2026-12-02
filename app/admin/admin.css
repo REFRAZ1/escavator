@@ -1,0 +1,97 @@
+.report h2 {margin-top:1.8rem;font-size:1.35rem;}
+.report p {margin:.45rem 0;color:var(--muted);}
+.report-ranges {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.report-ranges a {border:1px solid var(--line);border-radius:6px;padding:.5rem .85rem;}
+.report-ranges [aria-current] {border-color:var(--orange);background:#fff0e1;}
+.report-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:.7rem;margin-top:.8rem;}
+.report-cards div {padding:.85rem;background:var(--paper);border-top:2px solid var(--orange);}
+.report-cards dt {font-size:.85rem;}.report-cards dd {margin:.4rem 0 0;font-size:1.45rem;font-weight:700;}
+.report-funnel {list-style:none;padding:0;margin-top:.75rem;}
+.report-funnel li {display:grid;grid-template-columns:minmax(9rem,1fr) minmax(1rem,2fr) 3ch 4.5em;gap:.55rem;align-items:center;padding:.35rem 0;}
+.report-funnel small,.report-funnel b {text-align:right;}
+.report-bar {height:.65rem;border-radius:4px;background:var(--paper);overflow:hidden;}
+.report-bar i {display:block;height:100%;background:var(--orange);}
+.report-table {overflow-x:auto;margin:.6rem 0 1rem;}
+.report-table table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.report-table :is(th,td) {text-align:left;padding:.55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere;}
+@media(max-width:500px){.report-funnel li {grid-template-columns:1fr 2.5ch 4em;}.report-bar {display:none;}.report-table table {min-width:395px;}}
+.owner-nav { display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:1.4rem; border-bottom:1px solid var(--line); padding-bottom:.7rem; }
+.owner-nav a { padding:.55rem .8rem; border-radius:5px; font-weight:650; }
+.owner-nav [aria-current=page] { color:white; background:#262b24; }
+.fleet-toolbar,.fleet-fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:.9rem; align-items:end;}
+.fleet-toolbar {margin:1.5rem 0;}
+.fleet-toolbar label,.fleet-fields label,.price-preview label {display:grid;gap:.35rem;font-weight:600;}
+.fleet-toolbar :is(input,select),.fleet-fields :is(input,textarea,select),.price-preview select {width:100%;min-width:0;min-height:44px;padding:.65rem;border:1px solid #a5aaa2;border-radius:6px;background:white;color:inherit;font:inherit;}
+.fleet-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.65rem;}
+.fleet-item {display:flex;align-items:center;gap:.8rem;text-align:left;padding:.7rem;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;}
+.fleet-item:hover {background:var(--paper);}
+.fleet-item small {display:block;color:var(--muted);margin-top:.18rem;}
+.fleet-item img {width:76px;height:72px;object-fit:cover;border-radius:6px;}
+.fleet-form {display:grid;gap:1.2rem;margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem;}
+.fleet-form fieldset {border:0;padding:0;margin:0;min-width:0;}
+.fleet-form legend,.price-preview h2 {font-size:1.15rem;font-weight:700;margin-bottom:.65rem;}
+.fleet-checks label {display:inline-flex;align-items:center;margin:.25rem .9rem .25rem 0;gap:.3rem;}
+.fleet-form button {width:fit-content;}
+.price-preview {background:var(--paper);padding:1rem;border-left:3px solid var(--orange);}
+.price-preview label {max-width:440px;}
+.admin-shell { min-height: 100svh; padding: 0 var(--pad) 3rem; }
+.admin-brand { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.admin-brand > span, .admin-title span, .admin-card > p { color: var(--muted); }
+.admin-card { max-width: 900px; margin: clamp(2rem,8vh,6rem) auto 0; padding: clamp(1.5rem,4vw,3rem); border: 1px solid var(--line); border-radius: 16px; background: white; }
+.login-card { max-width: 440px; }
+.admin-card h1 { font-size: clamp(1.7rem,3vw,2.6rem); letter-spacing: -.04em; }
+.admin-form { display: grid; gap: 1.2rem; margin-top: 1.75rem; }
+.admin-form label { display: grid; gap: .4rem; font-weight: 600; }
+.admin-form input { width: 100%; border: 1px solid #aaafa6; border-radius: 8px; padding: .75rem; }
+.admin-form .btn { justify-content: center; }
+.admin-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.admin-title span { overflow-wrap: anywhere; }
+.admin-exit { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 6px; }
+.admin-error { color: #a43619; }
+.bookings-card, .booking-detail { max-width: 1160px; margin-top: clamp(1rem,4vw,3rem); }
+.booking-filters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; margin: 2rem 0 1.25rem; }
+.booking-filters label { display: grid; align-content: start; gap: .35rem; font-size: .85rem; font-weight: 650; }
+.booking-query { grid-column: span 2; }
+.booking-filters :is(input,select) { color: inherit; background: white; font: inherit; min-width: 0; width: 100%; border: 1px solid #b4b7ad; border-radius: 6px; padding: .7rem; min-height: 44px; }
+.booking-controls, .booking-pager { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.booking-filters .booking-controls { align-self: end; grid-column: span 2; }
+.booking-controls .btn { background: var(--orange); min-height: 44px; }
+.booking-controls .admin-exit, .booking-pager button { min-height: 44px; }
+.booking-results { color: var(--muted); font-size: .9rem; margin: 1.25rem 0 .5rem; }
+.booking-list { border-top: 1px solid var(--line); }
+.booking-row { display: grid; grid-template-columns: 1.1fr 1.25fr 1.1fr .8fr minmax(7.5rem,auto); gap: .75rem; align-items: center; padding: 1rem .25rem; border-bottom: 1px solid var(--line); font-size: .92rem; overflow-wrap: anywhere; }
+.booking-row:hover, .booking-row:focus-visible { background: var(--paper); }
+.booking-row small { color: var(--muted); display: block; margin: .23rem 0; }
+.booking-status { justify-self: start; width: fit-content; display: inline-block; font-weight: 650; font-size: .82rem; border-radius: 20px; padding: .35rem .65rem; }
+.status-new, .admin-title .status-new { color: #794212; background: #fff0d4; }
+.status-ok, .admin-title .status-ok { color: #245237; background: #e4f0df; }
+.status-busy, .admin-title .status-busy { color: #873e26; background: #fae8df; }
+.booking-empty { padding: 1.75rem 0; }
+.booking-pager { justify-content: center; margin-top: 1.25rem; }
+.bookings-card button:disabled, .booking-detail button:disabled { opacity: .55; cursor: default; }
+.booking-detail > .admin-title { margin: 1rem 0 .35rem; }
+.booking-sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem 2rem; margin: 1.5rem 0; }
+.booking-sections > section, .booking-photos { border-top: 1px solid var(--line); padding-top: 1rem; }
+.booking-detail h2 { font-size: 1.22rem; letter-spacing: -.025em; }
+.booking-facts { margin: .65rem 0 1rem; }
+.booking-facts > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap: .5rem; padding: .38rem 0; overflow-wrap: anywhere; }
+.booking-facts dt { color: var(--muted); }
+.booking-facts dd { margin: 0; }
+.admin-shell .text-link { text-decoration: underline; text-underline-offset: .2em; }
+.booking-photos ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+.booking-photos img { width: 125px; height: 95px; object-fit: cover; border-radius: 8px; }
+@media (max-width: 780px) {
+  .booking-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .booking-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .booking-sections { grid-template-columns: 1fr; }
+  .booking-row .booking-status { grid-column: 2; grid-row: 1; justify-self: end; }
+  .booking-row-amount { align-self: end; }
+}
+@media (max-width: 420px) {
+  .bookings-card, .booking-detail { padding: 1rem; }
+  .booking-facts > div { grid-template-columns: 1fr; gap: .1rem; }
+  .booking-detail .admin-title { align-items: start; }
+}
+.admin-counts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr)); gap: 1rem; margin: 2rem 0 0; }
+.admin-counts > div { background: var(--paper); padding: 1.1rem; border-top: 3px solid var(--orange); }
+.admin-counts dd { font-size: 2rem; font-weight: 700; margin: .4rem 0 0; }

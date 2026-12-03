@@ -73,6 +73,11 @@ function Line({ label, children }: { label: string; children: ReactNode }) {
     </div>
   );
 }
+function focusDescription(field: HTMLTextAreaElement | null) {
+  if (!field) return;
+  field.focus({ preventScroll: true });
+  field.scrollIntoView({ block: "center", behavior: "instant" });
+}
 function Photos({
   files,
   onChange,
@@ -172,7 +177,9 @@ export default function Wizard({
   const dialog = useRef<HTMLDialogElement>(null),
     body = useRef<HTMLDivElement>(null),
     title = useRef<HTMLHeadingElement>(null),
+    descriptionField = useRef<HTMLTextAreaElement>(null),
     sending = useRef(false);
+  const showDescription = step === 0 && chosen && plan.job === "other";
   useEffect(() => {
     viewedCalculatorStep(done ? null : step);
     return () => viewedCalculatorStep(null);
@@ -189,9 +196,13 @@ export default function Wizard({
     };
   }, []);
   useEffect(() => {
+    if (descriptionField.current) return;
     body.current?.scrollTo({ top: 0 });
     title.current?.focus({ preventScroll: true });
   }, [step, done]);
+  useEffect(() => {
+    if (showDescription) focusDescription(descriptionField.current);
+  }, [showDescription]);
   const update = <K extends keyof Plan>(key: K, value: Plan[K]) =>
     setPlan((p) => ({ ...p, [key]: value }));
   const go = (s: number) => {
@@ -372,6 +383,7 @@ export default function Wizard({
                           className={"job-option " + (selected ? "sel" : "")}
                           aria-pressed={selected}
                           onClick={() => {
+                            if (selected && j.id === "other") focusDescription(descriptionField.current);
                             setChosen(true);
                             setPlan((p) => ({
                               ...p,
@@ -395,7 +407,7 @@ export default function Wizard({
                       );
                     })}
                   </div>
-                  {chosen && plan.job === "other" && (
+                  {showDescription && (
                     <motion.div
                       className="extra"
                       initial={reduced ? false : { opacity: 0, y: 5 }}
@@ -404,6 +416,7 @@ export default function Wizard({
                       <label className="field">
                         Опишіть завдання
                         <textarea
+                          ref={descriptionField}
                           maxLength={1200}
                           value={description}
                           placeholder="Наприклад, розчистити берег ставка. Біля заїзду ростуть дерева…"

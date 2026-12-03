@@ -14,7 +14,10 @@ export const metadata: Metadata = {
   description:
     "Земляні роботи у Тернополі та області. Підберіть техніку, розрахуйте подачу й оформіть заявку онлайн.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/brand.svg", apple: "/icon-192.png" },
+  icons: {
+    icon: { url: "/excavator-icon.png", type: "image/png", sizes: "96x96" },
+    apple: "/icon-192.png",
+  },
   appleWebApp: { capable: true, title: "ҐРУНТ" },
 };
 export const viewport: Viewport = {
